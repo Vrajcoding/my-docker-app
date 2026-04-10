@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Docker Connection Test</h1>
+    <p id="status">Loading data from backend...</p>
+
+    <script>
+        // In Docker Compose, we use the service name 'backend' to talk to it
+        fetch('/api/data')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('status').innerText = data.message;
+            });
+    </script>
+</body>
+</html>
